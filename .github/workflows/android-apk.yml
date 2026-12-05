@@ -45,7 +45,7 @@ jobs:
           yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses
           sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools"
           sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-34"
-          sdkmanager --sdk_root="$ANDROID_HOME" "build-tools;34.0.0"
+          sdkmanager --sdk_root="$ANDROID_HOME" "build-tools;34.0.0" "cmake;3.10.2.4988404" "ndk;23.2.8568313"
 
       - name: Download Godot
         run: |
@@ -68,7 +68,7 @@ jobs:
       - name: Configure Godot Android editor settings
         run: |
           mkdir -p "$HOME/.config/godot"
-          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s/build/debug.keystore"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$JAVA_HOME" "$ANDROID_HOME" "$GITHUB_WORKSPACE" > "$HOME/.config/godot/editor_settings-4.3.tres"
+          printf '[gd_resource type="EditorSettings" format=3]\\n\\n[resource]\\nexport/android/java_sdk_path = "%s"\\nexport/android/android_sdk_path = "%s"\\nexport/android/debug_keystore = "%s/build/debug.keystore"\\nexport/android/debug_keystore_user = "androiddebugkey"\\nexport/android/debug_keystore_pass = "android"\\n' "$JAVA_HOME" "$ANDROID_HOME" "$GITHUB_WORKSPACE" > "$HOME/.config/godot/editor_settings-4.3.tres"
 
       - name: Import project
         run: ./Godot_v4.3-stable_linux.x86_64 --headless --editor --path . --quit
@@ -76,7 +76,7 @@ jobs:
       - name: Export APK
         run: |
           mkdir -p build
-          ./Godot_v4.3-stable_linux.x86_64 --headless --path . --export-debug "Android" build/BeybladeBurst.apk
+          ./Godot_v4.3-stable_linux.x86_64 --headless --verbose --path . --export-debug "Android" build/BeybladeBurst.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
